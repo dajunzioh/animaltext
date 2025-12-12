@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搞笑动物塑测试 - 发现你内心的沙雕动物</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #FF6B9D;
+            --secondary-color: #6BFFD9;
+            --accent-color: #FFD96B;
+            --light-color: #FFF9F0;
+            --dark-color: #5A4E4A;
+            --success-color: #6BFF9D;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 Q30,30 50,10 T90,10 Q70,50 90,90 T50,90 Q30,70 10,90 T10,50 Q30,30 10,10" fill="%23FF6B9D" opacity="0.05"/></svg>');
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px rgba(255, 107, 157, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            opacity: 0.8;
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .animal-decoration {
+            font-size: 3rem;
+            margin: 20px 0;
+            letter-spacing: 10px;
+            color: var(--accent-color);
+            animation: wiggle 2s infinite;
+        }
+        
+        /* 测试区域样式 */
+        .test-container {
+            background-color: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+            border: 4px dashed var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .test-container:before {
+            content: "🐾";
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 60px;
+            opacity: 0.1;
+            transform: rotate(20deg);
+        }
+        
+        .test-container:after {
+            content: "🐾";
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            font-size: 70px;
+            opacity: 0.1;
+            transform: rotate(-10deg);
+        }
+        
+        .question-counter {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            background-color: rgba(255, 107, 157, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px dotted var(--primary-color);
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.5;
+            padding: 15px;
+            background-color: rgba(107, 255, 217, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 107, 157, 0.08);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.15);
+        }
+        
+        .option.selected:after {
+            content: "🐾";
+            position: absolute;
+            right: 10px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .option-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #FF4D8A;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-3px) scale(1.05);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        /* 结果页面样式 */
+        .result-container {
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .result-animal {
+            font-size: 8rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        .result-title {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-subtitle {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            background-color: rgba(255, 215, 107, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            border: 3px dashed var(--accent-color);
+        }
+        
+        .result-description {
+            text-align: left;
+            background-color: rgba(255, 107, 157, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 8px solid var(--primary-color);
+            border-right: 8px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result-description:before {
+            content: "✨";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+        
+        .result-description:after {
+            content: "✨";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+        
+        .dimensions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .dimension {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border-top: 8px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dimension:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .dimension-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dimension-bar {
+            height: 15px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .dimension-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            position: relative;
+        }
+        
+        .dimension-fill:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+        
+        .dimension-value {
+            text-align: right;
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        .dimension-value:after {
+            content: " %";
+            font-size: 0.9rem;
+        }
+        
+        .funny-fact {
+            background-color: rgba(255, 215, 107, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 3px dotted var(--accent-color);
+            text-align: left;
+        }
+        
+        .funny-fact h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .saved-result {
+            background-color: rgba(107, 255, 217, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: left;
+            border: 3px dashed var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .saved-result:before {
+            content: "💾";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        
+        .saved-result h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .saved-result p {
+            margin-bottom: 5px;
+        }
+        
+        .retake-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            margin: 30px auto;
+            display: block;
+            font-weight: 700;
+        }
+        
+        .retake-btn:hover {
+            background-color: #FFC94D;
+            transform: translateY(-3px) rotate(3deg);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .progress-fill:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        .welcome-screen, .test-screen, .result-screen {
+            display: none;
+        }
+        
+        .active-screen {
+            display: block;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1rem;
+            }
+            
+            .result-animal {
+                font-size: 6rem;
+            }
+            
+            .result-title {
+                font-size: 2.2rem;
+            }
+            
+            .result-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .dimensions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #999;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 2px dashed var(--primary-color);
+        }
+        
+        .animal-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .animal-icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .animal-icon:hover {
+            opacity: 1;
+            transform: scale(1.3) rotate(10deg);
+        }
+        
+        .highlight {
+            background-color: rgba(255, 107, 157, 0.2);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .funny-quote {
+            font-style: italic;
+            color: var(--accent-color);
+            text-align: center;
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .bubble {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+            border-top-color: var(--secondary-color);
+            border-bottom: 0;
+            margin-left: -10px;
+            margin-bottom: -10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-paw"></i> 搞笑动物塑测试</h1>
+            <div class="animal-decoration">
+                🦦 🦥 🦔 🐿️ 🦭
+            </div>
+            <p class="subtitle">通过20道沙雕题目，发现你内心的搞笑动物原型！从12种奇葩动物中找到最像你的那一个，笑出腹肌的同时了解自己！</p>
+        </header>
+        
+        <div class="animal-icons">
+            <span class="animal-icon">🦥</span>
+            <span class="animal-icon">🦦</span>
+            <span class="animal-icon">🐨</span>
+            <span class="animal-icon">🦄</span>
+            <span class="animal-icon">🐙</span>
+            <span class="animal-icon">🦑</span>
+            <span class="animal-icon">🦃</span>
+            <span class="animal-icon">🦤</span>
+            <span class="animal-icon">🐒</span>
+            <span class="animal-icon">🦨</span>
+        </div>
+        
+        <!-- 欢迎屏幕 -->
+        <div class="welcome-screen active-screen">
+            <div class="test-container">
+                <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">欢迎来到搞笑动物塑测试！</h2>
+                <p style="margin-bottom: 20px; font-size: 1.1rem;">你是不是经常觉得自己像某种动物？不是那种威武的狮子或优雅的天鹅，而是...树懒？水豚？还是放屁虫？这个测试将揭示你内心最沙雕的动物原型！</p>
+                
+                <div class="bubble">
+                    <p><i class="fas fa-lightbulb"></i> <strong>温馨提示：</strong> 本测试仅供娱乐，结果可能让你笑到肚子痛，请在进食时谨慎进行！</p>
+                </div>
+                
+                <div style="background-color: rgba(107, 255, 217, 0.2); padding: 20px; border-radius: 15px; margin: 25px 0; border: 3px dashed var(--secondary-color);">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 10px;"><i class="fas fa-info-circle"></i> 测试说明</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>测试包含20道<strong>沙雕选择题</strong>，请凭直觉选择</li>
+                        <li>测试结果将匹配12种<strong>搞笑动物</strong>之一</li>
+                        <li>结果会从5个维度进行<strong>幽默分析</strong></li>
+                        <li>测试结果会自动保存，下次可以查看</li>
+                        <li>建议在朋友面前做这个测试，一起笑到流泪</li>
+                    </ul>
+                </div>
+                
+                <div id="previous-result" class="saved-result" style="display: none;">
+                    <h3><i class="fas fa-history"></i> 你上次的测试结果</h3>
+                    <p><strong>动物类型：</strong><span id="prev-animal-type"></span></p>
+                    <p><strong>测试时间：</strong><span id="prev-test-time"></span></p>
+                    <p class="funny-quote" id="prev-funny-quote"></p>
+                    <button id="view-previous-btn" class="btn btn-secondary" style="margin-top: 10px;"><i class="fas fa-eye"></i> 查看上次结果</button>
+                </div>
+                
+                <button id="start-btn" class="btn btn-primary" style="margin: 30px auto 0; display: block; font-size: 1.2rem;">
+                    <i class="fas fa-play"></i> 开始爆笑测试
+                </button>
+                
+                <div class="funny-quote" style="margin-top: 20px;">
+                    "生活已经这么严肃了，不如来点动物塑搞笑一下！"
+                </div>
+            </div>
+        </div>
+        
+        <!-- 测试屏幕 -->
+        <div class="test-screen">
+            <div class="test-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 5%;"></div>
+                </div>
+                
+                <div class="question-counter" id="question-counter">第 1 题 / 共 20 题</div>
+                
+                <div class="question" id="question-text"></div>
+                
+                <div class="options" id="options-container"></div>
+                
+                <div class="buttons">
+                    <button id="prev-btn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                    <button id="next-btn" class="btn btn-primary">
+                        下一题 <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="funny-quote" id="question-hint"></div>
+            </div>
+        </div>
+        
+        <!-- 结果屏幕 -->
+        <div class="result-screen">
+            <div class="test-container result-container">
+                <div class="result-animal" id="result-emoji"></div>
+                <h2 class="result-title" id="result-title"></h2>
+                <p class="result-subtitle" id="result-subtitle"></p>
+                
+                <div class="result-description">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;"><i class="fas fa-feather-alt"></i> 关于你的沙雕动物塑</h3>
+                    <p id="result-description"></p>
+                    <div style="margin-top: 15px;" id="animal-tags"></div>
+                </div>
+                
+                <h3 style="text-align: left; color: var(--secondary-color); margin-top: 30px;"><i class="fas fa-chart-bar"></i> 搞笑维度分析</h3>
+                <div class="dimensions" id="dimensions-container"></div>
+                
+                <div class="funny-fact">
+                    <h3><i class="fas fa-laugh-squint"></i> 关于这种动物的冷知识</h3>
+                    <p id="funny-fact-text"></p>
+                </div>
+                
+                <div class="saved-result">
+                    <h3><i class="fas fa-save"></i> 结果已保存</h3>
+                    <p>你的测试结果已保存在本地，下次进入此页面时仍然可以查看。</p>
+                    <p><strong>分享建议：</strong> 把这个结果分享到朋友圈，看看有多少朋友是和你一样的沙雕动物！</p>
+                </div>
+                
+                <button id="retake-btn" class="btn retake-btn">
+                    <i class="fas fa-redo"></i> 再测一次看看会不会变
+                </button>
+                
+                <div class="funny-quote" id="result-quote" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>搞笑动物塑测试 &copy; 2023 | 本测试仅供娱乐，认真你就输了</p>
+            <p>设计灵感来源于网络段子和真实动物的沙雕行为</p>
+        </footer>
+    </div>
+    
+    <script>
+        // 测试题目数据（搞笑版）
+        const questions = [
+            {
+                question: "周一早上醒来，你的第一反应是？",
+                options: [
+                    "再睡5分钟...不，50分钟",
+                    "立刻查看手机消息，开始焦虑",
+                    "缓慢移动，像树懒一样思考人生",
+                    "兴奋地跳起来，迎接新的一天"
+                ],
+                hint: "别装了，我知道你想选第一个"
+            },
+            {
+                question: "朋友约你出去玩，但你很累，你会？",
+                options: [
+                    "秒回：走起！然后后悔",
+                    "说可能去，最后鸽了",
+                    "直接说：我死了，勿扰",
+                    "用尽最后力气出门，然后瘫倒"
+                ],
+                hint: "当代社交真实写照"
+            },
+            {
+                question: "吃饭时掉了一小块食物在地上，你会？",
+                options: [
+                    "立刻捡起，5秒定律！",
+                    "假装没看见，但心里一直想着",
+                    "观察一下，如果没人就捡起来",
+                    "召唤宠物来清理"
+                ],
+                hint: "诚实一点，我们都干过"
+            },
+            {
+                question: "突然发现手机只剩1%电量，你会？",
+                options: [
+                    " panic！疯狂找充电器",
+                    "淡定地继续用，直到关机",
+                    "立刻进入省电模式",
+                    "抓紧时间发最后一条朋友圈"
+                ],
+                hint: "现代人的生存危机"
+            },
+            {
+                question: "看到镜子里的自己，你会？",
+                options: [
+                    "欣赏自己的美貌",
+                    "吐槽今天的造型",
+                    "做出奇怪的鬼脸",
+                    "快速走过，避免直视"
+                ],
+                hint: "浴室歌手上线"
+            },
+            {
+                question: "接到推销电话，你会？",
+                options: [
+                    "礼貌地说不需要，然后挂断",
+                    "听对方说完，然后说不需要",
+                    "开始和对方聊天",
+                    "用奇怪的声音说：你打错了"
+                ],
+                hint: "反推销技巧get"
+            },
+            {
+                question: "晚上睡不着，你会？",
+                options: [
+                    "刷手机到天亮",
+                    "数羊，然后想到烤羊肉串",
+                    "开始思考人生的意义",
+                    "起来吃夜宵"
+                ],
+                hint: "饿魔的召唤"
+            },
+            {
+                question: "在路上遇到熟人但不想打招呼，你会？",
+                options: [
+                    "立刻低头玩手机",
+                    "假装没看见，快速走过",
+                    "绕路避开",
+                    "热情打招呼，然后尴尬对话"
+                ],
+                hint: "社交恐惧症患者的日常"
+            },
+            {
+                question: "洗澡时，你喜欢？",
+                options: [
+                    "开个人演唱会",
+                    "思考哲学问题",
+                    "玩沐浴露泡泡",
+                    "快速洗完出来"
+                ],
+                hint: "浴室思考家"
+            },
+            {
+                question: "看到别人出丑，你的第一反应是？",
+                options: [
+                    "忍不住笑出声",
+                    "假装没看见，避免尴尬",
+                    "上前帮忙",
+                    "偷偷再看一眼"
+                ],
+                hint: "忍住，不能笑"
+            },
+            {
+                question: "手机收到通知，你会？",
+                options: [
+                    "立刻查看，即使是广告",
+                    "等一会儿再看",
+                    "选择性忽略",
+                    "关掉所有通知"
+                ],
+                hint: "手机奴隶的日常"
+            },
+            {
+                question: "独自在家时，你喜欢？",
+                options: [
+                    "穿着内衣到处走",
+                    "大声放音乐跳舞",
+                    "尝试奇怪的自拍",
+                    "享受宁静时光"
+                ],
+                hint: "解放天性时刻"
+            },
+            {
+                question: "吃到好吃的东西，你的反应是？",
+                options: [
+                    "眼睛发光，发出满足的声音",
+                    "立刻分享给朋友",
+                    "拍照发社交媒体",
+                    "默默吃完，然后想再吃一份"
+                ],
+                hint: "美食家的仪式感"
+            },
+            {
+                question: "发现衣服穿反了，已经出门了，你会？",
+                options: [
+                    "立刻找地方换过来",
+                    "假装是时尚潮流",
+                    "小心不让人发现",
+                    "无所谓，继续走"
+                ],
+                hint: "时尚灾难现场"
+            },
+            {
+                question: "听到八卦时，你的反应是？",
+                options: [
+                    "立刻竖起耳朵",
+                    "假装不感兴趣，但认真听",
+                    "加入讨论",
+                    "快速传播"
+                ],
+                hint: "八卦是人类天性"
+            },
+            {
+                question: "周末计划被打乱，你会？",
+                options: [
+                    "焦虑，不知道该怎么办",
+                    "迅速制定新计划",
+                    "干脆躺平，啥也不干",
+                    "随机应变"
+                ],
+                hint: "计划赶不上变化"
+            },
+            {
+                question: "看到可爱的小动物，你会？",
+                options: [
+                    "发出奇怪的声音吸引它",
+                    "偷偷拍照",
+                    "试图抚摸它",
+                    "冷静观察"
+                ],
+                hint: "吸猫吸狗症候群"
+            },
+            {
+                question: "手机内存满了，你会先删什么？",
+                options: [
+                    "丑照和截图",
+                    "不常用的APP",
+                    "聊天记录",
+                    "什么都不删，买新手机"
+                ],
+                hint: "现代人的艰难抉择"
+            },
+            {
+                question: "网购时，你会？",
+                options: [
+                    "加购一堆，最后只买一件",
+                    "反复比价，研究半天",
+                    "冲动消费，立刻下单",
+                    "只买必需品"
+                ],
+                hint: "购物车心理学"
+            },
+            {
+                question: "你觉得自己最像哪种食物？",
+                options: [
+                    "火锅 - 热闹丰富",
+                    "冰淇淋 - 甜蜜易化",
+                    "馒头 - 朴实管饱",
+                    "臭豆腐 - 闻着怪吃着香"
+                ],
+                hint: "食物人格测试"
+            }
+        ];
+
+        // 搞笑动物结果数据
+        const animalResults = {
+            "树懒型": {
+                emoji: "🦥",
+                subtitle: "慢生活大师，能躺着绝不坐着",
+                description: "你是树懒型人格！你的生活信条是：慢就是快，少即是多。你擅长节省能量，能在任何地方进入休息状态。你移动缓慢但目标明确，总是按照自己的节奏生活。社交对你来说是耗能活动，你更喜欢独处或与一两个知己相处。你的反应速度可能让朋友着急，但你的耐心和淡定也让所有人羡慕。",
+                tags: ["节能模式", "淡定大师", "拖延症晚期", "午睡专家"],
+                dimensions: {
+                    "行动速度": 15,
+                    "节能能力": 95,
+                    "淡定指数": 90,
+                    "社交耗能": 85,
+                    "午睡天赋": 98
+                },
+                fact: "树懒一周只下树排便一次，这是它们一生中最危险的时刻，因为行动缓慢容易被捕食。所以你每次出门社交，大概也是类似的心情吧？",
+                quote: "慢一点，让灵魂跟上你的脚步。如果跟不上，就一起躺下吧。"
+            },
+            "水豚型": {
+                emoji: "🦫",
+                subtitle: "动物界的社交天花板，佛系大佬",
+                description: "你是水豚型人格！动物界的和平使者，社交达人。你温和友善，能和所有人（和动物）成为朋友。你总是保持淡定，仿佛世间纷扰与你无关。你擅长创造和谐氛围，是朋友圈里的粘合剂。虽然看起来有点呆萌，但其实你大智若愚，深谙生活智慧。",
+                tags: ["社交牛逼症", "佛系青年", "和平使者", "淡定之王"],
+                dimensions: {
+                    "社交能力": 95,
+                    "淡定指数": 98,
+                    "亲和力": 99,
+                    "包容度": 96,
+                    "呆萌值": 88
+                },
+                fact: "水豚是动物界的社交天花板，它们能和几乎所有动物和谐共处，甚至允许小鸟站在自己身上吃虫子。这就是真正的‘佛系’吧！",
+                quote: "世界以痛吻我，我报之以…哦，随便吧。"
+            },
+            "蜜獾型": {
+                emoji: "🦨",
+                subtitle: "平头哥，生死看淡不服就干",
+                description: "你是蜜獾型人格！江湖人称‘平头哥’。你无所畏惧，勇往直前，字典里没有‘退缩’二字。你虽然体型不大，但气势两米八。你不怕挑战，甚至主动寻找挑战。你有点固执，认准的事情十头牛都拉不回来。朋友对你的评价是：又爱又怕，毕竟你疯起来自己都打。",
+                tags: ["无畏战士", "倔强青铜", "暴躁老哥", "单挑王者"],
+                dimensions: {
+                    "勇气值": 99,
+                    "固执度": 95,
+                    "战斗力": 90,
+                    "暴躁指数": 88,
+                    "恢复力": 98
+                },
+                fact: "蜜獾以‘世界上最无所畏惧的动物’入选吉尼斯世界纪录。它们敢攻击狮子、鳄鱼，甚至毒蛇对它们来说只是辣条。",
+                quote: "不要问我为什么，干就完了！"
+            },
+            "企鹅型": {
+                emoji: "🐧",
+                subtitle: "表面正经，实则沙雕",
+                description: "你是企鹅型人格！外表看起来一本正经，西装革履，实际上内心住着一个沙雕。在正式场合你能保持得体形象，但私下里你会展露搞笑一面。你有点笨拙的可爱，走起路来摇摇晃晃但始终坚持向前。你重视家庭和团队，愿意为集体利益牺牲个人舒适。",
+                tags: ["西装暴徒", "反差萌", "团队之星", "笨拙可爱"],
+                dimensions: {
+                    "反差指数": 92,
+                    "团队精神": 94,
+                    "外表正经度": 88,
+                    "内心沙雕值": 90,
+                    "平衡能力": 65
+                },
+                fact: "企鹅求偶时会送对方一颗漂亮的石头作为定情信物。但如果石头被偷了，它们也会去偷别的企鹅的石头…动物界的浪漫与现实的完美结合。",
+                quote: "穿着西装，干着最沙雕的事。"
+            },
+            "猫型": {
+                emoji: "🐱",
+                subtitle: "高傲主子，阴晴不定",
+                description: "你是猫型人格！优雅、独立、难以捉摸。你享受被关注的感觉，但又需要个人空间。你的情绪变化莫测，这一刻求抚摸，下一刻可能就伸爪子。你对自己要求很高，生活精致，有独特的仪式感。你不是不爱你的人类，只是表达方式比较…特别。",
+                tags: ["傲娇本娇", "独立女王", "阴晴不定", "精致生活"],
+                dimensions: {
+                    "独立指数": 94,
+                    "傲娇值": 96,
+                    "情绪波动": 89,
+                    "精致度": 92,
+                    "被宠爱需求": 90
+                },
+                fact: "猫的呼噜声不仅表示满足，还有自我治疗的作用。频率在25-150赫兹之间的呼噜声能促进骨骼生长和伤口愈合。所以猫主子是真的在自我疗愈！",
+                quote: "爱我，但别烦我。"
+            },
+            "二哈型": {
+                emoji: "🐕",
+                subtitle: "快乐沙雕，拆家专家",
+                description: "你是二哈型人格！你的快乐很简单，你的破坏力很强。你精力旺盛，总是充满热情，但注意力不太集中。你有点笨拙的可爱，常常做出让人哭笑不得的事情。你忠诚友善，但对‘敌人’的定义可能有点宽泛（比如沙发、拖鞋、卫生纸）。你的生活哲学是：开心最重要，其他随意。",
+                tags: ["快乐源泉", "拆家能手", "精力旺盛", "友善憨憨"],
+                dimensions: {
+                    "快乐指数": 98,
+                    "破坏力": 92,
+                    "精力值": 96,
+                    "友善度": 94,
+                    "智商忽高忽低": 85
+                },
+                fact: "哈士奇的嚎叫声很像狼，但它们的DNA与狼的相似度只有15%左右。所以它们可能是在…假装自己是狼？",
+                quote: "生活已经这么难了，不如做个快乐的傻子。"
+            },
+            "章鱼型": {
+                emoji: "🐙",
+                subtitle: "八面玲珑，隐藏大佬",
+                description: "你是章鱼型人格！你聪明、灵活，能够同时处理多项任务。你适应能力强，能在各种环境中生存。你有点神秘，不轻易展示全部实力。你擅长伪装和隐藏，但关键时刻总能给出惊喜。你的思维方式与众不同，常常有创新的想法。",
+                tags: ["多任务大师", "伪装高手", "智慧担当", "创新思维"],
+                dimensions: {
+                    "多任务能力": 97,
+                    "适应力": 96,
+                    "智慧值": 94,
+                    "神秘感": 92,
+                    "创新指数": 93
+                },
+                fact: "章鱼有三个心脏，两个负责给鳃供血，一个负责给身体其他部分供血。而且它们的血液是蓝色的！因为它们使用血蓝蛋白而不是血红蛋白来输送氧气。",
+                quote: "我有很多手，但依然忙不过来。"
+            },
+            "熊猫型": {
+                emoji: "🐼",
+                subtitle: "国宝级宅，靠卖萌为生",
+                description: "你是熊猫型人格！你天生具有吸引人的魅力，即使什么都不做也能获得喜爱。你喜欢悠闲的生活，大部分时间都在吃和睡。你看起来懒散，但其实有自己的节奏和智慧。你有点笨拙，但这种笨拙反而增加了你的可爱度。你是朋友圈里的团宠，大家都愿意照顾你。",
+                tags: ["天生萌物", "懒散大师", "团宠担当", "吃货本尊"],
+                dimensions: {
+                    "可爱指数": 99,
+                    "懒散度": 94,
+                    "被宠爱值": 98,
+                    "吃货等级": 96,
+                    "笨拙萌": 92
+                },
+                fact: "熊猫每天要花12-16小时吃东西，每天能吃掉12-38公斤竹子，但只能吸收其中17%的营养。这就是为什么它们需要一直吃吃吃。",
+                quote: "靠脸吃饭是真的，但我也很努力在吃啊！"
+            },
+            "松鼠型": {
+                emoji: "🐿️",
+                subtitle: "焦虑囤货王，准备型选手",
+                description: "你是松鼠型人格！你总是为未来做准备，有点焦虑，但非常负责任。你喜欢收集和整理，常常囤积一些‘可能有用’的东西。你精力充沛，总是在忙碌，但有时会忘记自己把东西放在哪里。你有点强迫症，喜欢把事情安排得井井有条。冬天对你来说是最有安全感的季节，因为你的囤货终于派上用场了。",
+                tags: ["囤积癖", "焦虑达人", "准备狂魔", "忙碌小能手"],
+                dimensions: {
+                    "焦虑指数": 88,
+                    "囤积欲": 94,
+                    "忙碌值": 92,
+                    "责任感": 90,
+                    "忘性大": 85
+                },
+                fact: "松鼠会忘记自己埋藏的70%的坚果，这些被遗忘的坚果有机会长成新的树木。所以松鼠实际上是森林的园丁，虽然它们自己并不知道。",
+                quote: "我可能用不到，但我不能没有。"
+            },
+            "狐獴型": {
+                emoji: "🦊",
+                subtitle: "警惕哨兵，八卦小能手",
+                description: "你是狐獴型人格！你警惕性高，总是第一个发现危险（和八卦）。你喜欢站得高看得远，掌握全局信息。你是朋友圈里的情报站，什么消息都逃不过你的耳朵。你有点爱操心，总是担心这担心那，但这也让你成为了可靠的朋友。你的经典姿势是直立观望，仿佛在说：让我看看发生了什么。",
+                tags: ["警惕哨兵", "八卦雷达", "操心命", "情报专家"],
+                dimensions: {
+                    "警惕性": 96,
+                    "八卦能力": 94,
+                    "操心指数": 92,
+                    "观察力": 95,
+                    "站立能力": 90
+                },
+                fact: "狐獴家族有严格的社会结构，会有专门的‘哨兵’站岗放哨。哨兵会轮流值班，用不同的叫声提醒同伴不同的危险。",
+                quote: "让我看看，有什么新鲜事？"
+            },
+            "鸭嘴兽型": {
+                emoji: "🦆",
+                subtitle: "四不像，独特存在",
+                description: "你是鸭嘴兽型人格！你是一个独特的存在，难以被归类。你结合了多种特质，让人捉摸不透。你有点奇怪，但这种奇怪正是你的魅力所在。你不按常理出牌，常常有惊人的创意。别人可能不理解你，但一旦了解你，就会被你深深吸引。你是那种‘一开始觉得奇怪，后来觉得真香’的类型。",
+                tags: ["四不像", "独特存在", "奇怪魅力", "创意天才"],
+                dimensions: {
+                    "独特指数": 99,
+                    "奇怪值": 94,
+                    "创意力": 93,
+                    "吸引力": 90,
+                    "难懂程度": 92
+                },
+                fact: "鸭嘴兽是少数几种有毒的哺乳动物之一，雄性鸭嘴兽后肢有尖刺，能分泌毒液。而且它们是哺乳动物，却是卵生的！真正的四不像。",
+                quote: "不是我不正常，是你们太普通。"
+            },
+            "考拉型": {
+                emoji: "🐨",
+                subtitle: "睡眠大师，桉叶依赖者",
+                description: "你是考拉型人格！你的生活很简单：吃、睡、抱树。你每天需要20小时的睡眠，剩下的4小时用来发呆和吃东西。你有自己的舒适区，不喜欢太大的变化。你有点挑食，只接受特定的‘食物’（或生活方式）。你看起来很懒，但其实你只是找到了最节能的生活方式。",
+                tags: ["睡眠大师", "宅家冠军", "挑食专家", "节能模式"],
+                dimensions: {
+                    "睡眠能力": 99,
+                    "宅家指数": 96,
+                    "挑食程度": 92,
+                    "节能模式": 95,
+                    "抱树技能": 94
+                },
+                fact: "考拉每天睡20小时不是因为它们懒，而是因为它们吃的桉树叶营养极低且有毒性，需要大量睡眠来消化和解毒。所以它们实际上是‘被迫营业’。",
+                quote: "睡不够，根本睡不够。"
+            }
+        };
+
+        // 全局变量
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(-1);
+        let savedResult = null;
+
+        // DOM元素
+        const welcomeScreen = document.querySelector('.welcome-screen');
+        const testScreen = document.querySelector('.test-screen');
+        const resultScreen = document.querySelector('.result-screen');
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressFill = document.getElementById('progress-fill');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const startBtn = document.getElementById('start-btn');
+        const retakeBtn = document.getElementById('retake-btn');
+        const viewPreviousBtn = document.getElementById('view-previous-btn');
+        const previousResult = document.getElementById('previous-result');
+        const prevAnimalType = document.getElementById('prev-animal-type');
+        const prevTestTime = document.getElementById('prev-test-time');
+        const prevFunnyQuote = document.getElementById('prev-funny-quote');
+        const questionHint = document.getElementById('question-hint');
+        
+        // 结果页元素
+        const resultEmoji = document.getElementById('result-emoji');
+        const resultTitle = document.getElementById('result-title');
+        const resultSubtitle = document.getElementById('result-subtitle');
+        const resultDescription = document.getElementById('result-description');
+        const dimensionsContainer = document.getElementById('dimensions-container');
+        const funnyFactText = document.getElementById('funny-fact-text');
+        const resultQuote = document.getElementById('result-quote');
+        const animalTags = document.getElementById('animal-tags');
+
+        // 检查是否有保存的结果
+        function checkSavedResult() {
+            const saved = localStorage.getItem('funnyAnimalTestResult');
+            if (saved) {
+                savedResult = JSON.parse(saved);
+                previousResult.style.display = 'block';
+                prevAnimalType.textContent = savedResult.animal;
+                prevTestTime.textContent = new Date(savedResult.timestamp).toLocaleString();
+                prevFunnyQuote.textContent = animalResults[savedResult.animal].quote;
+            }
+        }
+
+        // 初始化
+        function init() {
+            checkSavedResult();
+            
+            // 事件监听
+            startBtn.addEventListener('click', startTest);
+            prevBtn.addEventListener('click', prevQuestion);
+            nextBtn.addEventListener('click', nextQuestion);
+            retakeBtn.addEventListener('click', retakeTest);
+            
+            if (viewPreviousBtn) {
+                viewPreviousBtn.addEventListener('click', viewPreviousResult);
+            }
+        }
+
+        // 开始测试
+        function startTest() {
+            welcomeScreen.classList.remove('active-screen');
+            testScreen.classList.add('active-screen');
+            loadQuestion(currentQuestion);
+        }
+
+        // 加载问题
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionCounter.textContent = `第 ${index + 1} 题 / 共 ${questions.length} 题`;
+            questionText.textContent = question.question;
+            questionHint.textContent = question.hint || "凭直觉选，别想太多！";
+            
+            // 更新进度条
+            const progress = ((index + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            // 清空选项
+            optionsContainer.innerHTML = '';
+            
+            // 添加选项
+            question.options.forEach((option, i) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = `option ${answers[index] === i ? 'selected' : ''}`;
+                optionElement.innerHTML = `
+                    <div class="option-number">${String.fromCharCode(65 + i)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(i));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 更新按钮状态
+            prevBtn.disabled = index === 0;
+            nextBtn.textContent = index === questions.length - 1 ? '查看结果' : '下一题';
+        }
+
+        // 选择选项
+        function selectOption(optionIndex) {
+            answers[currentQuestion] = optionIndex;
+            loadQuestion(currentQuestion);
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQuestion] === -1) {
+                alert('请先选择一个答案！');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+            } else {
+                calculateResult();
+            }
+        }
+
+        // 计算结果
+        function calculateResult() {
+            // 简单的计分算法
+            const scores = {};
+            
+            // 根据答案计算分数
+            answers.forEach((answer, index) => {
+                // 每个选项对应不同的动物倾向
+                const animals = Object.keys(animalResults);
+                const animalIndex = (index + answer) % animals.length;
+                const animal = animals[animalIndex];
+                
+                scores[animal] = (scores[animal] || 0) + 1;
+            });
+            
+            // 找到最高分的动物
+            let maxScore = 0;
+            let resultAnimal = '';
+            
+            for (const [animal, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultAnimal = animal;
+                }
+            }
+            
+            // 如果平局，随机选择一个
+            if (!resultAnimal) {
+                const animals = Object.keys(animalResults);
+                resultAnimal = animals[Math.floor(Math.random() * animals.length)];
+            }
+            
+            // 显示结果
+            showResult(resultAnimal);
+            
+            // 保存结果
+            saveResult(resultAnimal);
+        }
+
+        // 显示结果
+        function showResult(animal) {
+            testScreen.classList.remove('active-screen');
+            resultScreen.classList.add('active-screen');
+            
+            const result = animalResults[animal];
+            
+            resultEmoji.textContent = result.emoji;
+            resultTitle.textContent = animal;
+            resultSubtitle.textContent = result.subtitle;
+            resultDescription.textContent = result.description;
+            funnyFactText.textContent = result.fact;
+            resultQuote.textContent = result.quote;
+            
+            // 添加标签
+            animalTags.innerHTML = '';
+            result.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'tag';
+                tagElement.textContent = tag;
+                animalTags.appendChild(tagElement);
+            });
+            
+            // 添加维度分析
+            dimensionsContainer.innerHTML = '';
+            for (const [dimension, value] of Object.entries(result.dimensions)) {
+                const dimensionElement = document.createElement('div');
+                dimensionElement.className = 'dimension';
+                dimensionElement.innerHTML = `
+                    <div class="dimension-title">${dimension}</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${value}%"></div>
+                    </div>
+                    <div class="dimension-value">${value}</div>
+                `;
+                dimensionsContainer.appendChild(dimensionElement);
+            }
+        }
+
+        // 保存结果
+        function saveResult(animal) {
+            const result = {
+                animal: animal,
+                timestamp: Date.now(),
+                answers: [...answers]
+            };
+            
+            localStorage.setItem('funnyAnimalTestResult', JSON.stringify(result));
+            savedResult = result;
+        }
+
+        // 重新测试
+        function retakeTest() {
+            currentQuestion = 0;
+            answers = new Array(questions.length).fill(-1);
+            
+            resultScreen.classList.remove('active-screen');
+            welcomeScreen.classList.add('active-screen');
+            
+            // 更新保存的结果显示
+            checkSavedResult();
+        }
+
+        // 查看上次结果
+        function viewPreviousResult() {
+            if (savedResult) {
+                showResult(savedResult.animal);
+                welcomeScreen.classList.remove('active-screen');
+                resultScreen.classList.add('active-screen');
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
